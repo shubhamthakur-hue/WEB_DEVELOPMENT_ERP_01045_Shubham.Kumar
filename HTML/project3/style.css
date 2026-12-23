@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #eef3f8;
+  color: #1f2933;
+  line-height: 1.6;
+}
+
+header, footer {
+  background-color: #14365c;
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+h1, h2 {
+  font-family: Georgia, serif;
+}
+
+/* Flexbox layout */
+.courses {
+  display: flex;
+  gap: 20px;
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+/* Borders, margin, padding and width */
+.course {
+  flex: 1;
+  width: 30%;
+  margin-bottom: 10px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 2px solid #c5d3e3;
+  border-top: 8px solid #d9902f;
+  border-radius: 8px;
+}
+
+.course h2 {
+  color: #14365c;
+  margin-bottom: 12px;
+}
+
+.course p {
+  margin-bottom: 10px;
+}
+
+.course a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 14px;
+  color: #14365c;
+  border: 2px solid #14365c;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+/* Pseudo-classes */
+.course:hover {
+  background-color: #fff8ec;
+  border-color: #d9902f;
+}
+
+.course a:hover,
+.course a:focus {
+  background-color: #14365c;
+  color: #ffffff;
+}
+
+/* Media query for mobile screens */
+@media (max-width: 768px) {
+  .courses {
+    flex-direction: column;
+  }
+
+  .course {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}

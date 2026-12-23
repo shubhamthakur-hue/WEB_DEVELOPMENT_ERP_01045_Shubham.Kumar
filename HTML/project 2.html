@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Event Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: Verdana, Geneva, sans-serif; background: #e8eef7; color: #17213a; }
+    main { max-width: 520px; margin: auto; background: #fff; border-top: 8px solid #2746a6; }
+    header, form { padding: 24px; }
+    header { background: #2746a6; color: #fff; }
+    h1 { margin: 0 0 8px; font-family: Georgia, serif; }
+    p { line-height: 1.5; }
+    label { display: block; margin-bottom: 4px; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select {
+      width: 100%; padding: 10px; margin-bottom: 16px; border: 1px solid #8792ad; font: inherit;
+    }
+    .terms { margin-bottom: 20px; }
+    .terms label { display: inline; }
+    button { padding: 10px 24px; margin-right: 8px; font: inherit; border: 2px solid #2746a6; cursor: pointer; }
+    button[type="submit"] { background: #2746a6; color: #fff; }
+    button[type="reset"] { background: #fff; color: #2746a6; }
+    #message { color: #14713d; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TechFest 2027</h1>
+      <p>Join our annual college festival with coding contests, cultural performances and sports events. Fill in the form below to register.</p>
+    </header>
+
+    <form id="regForm">
+      <label for="name">Participant name</label>
+      <input type="text" id="name" name="name" minlength="3" pattern="[A-Za-z ]+" title="Use letters and spaces only" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="name@example.com" required>
+
+      <label for="phone">Phone number</label>
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" maxlength="10" title="Enter a 10-digit number" required>
+
+      <label for="dob">Date of birth</label>
+      <input type="date" id="dob" name="dob" required>
+
+      <label for="category">Event category</label>
+      <select id="category" name="category" required>
+        <option value="">-- Select a category --</option>
+        <option value="technical">Technical</option>
+        <option value="cultural">Cultural</option>
+        <option value="sports">Sports</option>
+      </select>
+
+      <div class="terms">
+        <input type="checkbox" id="terms" name="terms" required>
+        <label for="terms">I accept the event terms and conditions</label>
+      </div>
+
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+      <p id="message" role="status"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("regForm");
+    const message = document.getElementById("message");
+
+    // Runs only after all HTML5 validation passes
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      message.textContent = "Registration successful!";
+    });
+
+    form.addEventListener("reset", function () {
+      message.textContent = "";
+    });
+  </script>
+</body>
+</html>

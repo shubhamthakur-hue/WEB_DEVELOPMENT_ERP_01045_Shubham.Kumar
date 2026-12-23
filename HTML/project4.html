@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    :root { --bg: #eef2f1; --card: #fff; --text: #16302b; --accent: #176b5b; --error: #b3261e; color-scheme: light; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #101a18; --card: #1a2825; --text: #e6f0ed; --accent: #2e8b77; --error: #ffb4ab; color-scheme: dark; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+           background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+    main { width: 100%; max-width: 340px; padding: 24px; background: var(--card); border-radius: 12px; }
+    h1 { margin-top: 0; font-size: 1.4rem; }
+    label { display: block; margin-bottom: 12px; }
+    input { width: 100%; margin-top: 4px; padding: 10px; font-size: 1rem; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button { padding: 12px; font-size: 1.3rem; border: 0; border-radius: 6px;
+             background: var(--accent); color: #fff; cursor: pointer; }
+    #result { margin-bottom: 0; font-size: 1.2rem; font-weight: 600; }
+    #result.error { color: var(--error); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Simple Calculator</h1>
+
+    <label>First number
+      <input type="number" id="num1" step="any">
+    </label>
+    <label>Second number
+      <input type="number" id="num2" step="any">
+    </label>
+
+    <div class="buttons">
+      <button type="button" id="addBtn" aria-label="Add">+</button>
+      <button type="button" id="subBtn" aria-label="Subtract">−</button>
+      <button type="button" id="mulBtn" aria-label="Multiply">×</button>
+      <button type="button" id="divBtn" aria-label="Divide">÷</button>
+    </div>
+
+    <p id="result" aria-live="polite">Result: </p>
+  </main>
+
+  <script>
+    // Separate function for each calculation
+    function add(a, b) {
+      return a + b;
+    }
+
+    function subtract(a, b) {
+      return a - b;
+    }
+
+    function multiply(a, b) {
+      return a * b;
+    }
+
+    function divide(a, b) {
+      return a / b;
+    }
+
+    // Show a message on the page using DOM methods
+    function showResult(message, isError) {
+      const result = document.getElementById("result");
+      result.textContent = message;
+      result.classList.toggle("error", isError);
+    }
+
+    // Read the inputs, validate them, then calculate
+    function calculate(operation) {
+      const value1 = document.getElementById("num1").value;
+      const value2 = document.getElementById("num2").value;
+
+      if (value1 === "" || value2 === "") {
+        showResult("Please enter both numbers.", true);
+        return;
+      }
+
+      const a = Number(value1);
+      const b = Number(value2);
+
+      // Prevent division by zero
+      if (operation === divide && b === 0) {
+        showResult("Cannot divide by zero.", true);
+        return;
+      }
+
+      showResult("Result: " + operation(a, b), false);
+    }
+
+    // Handle button clicks
+    document.getElementById("addBtn").addEventListener("click", () => calculate(add));
+    document.getElementById("subBtn").addEventListener("click", () => calculate(subtract));
+    document.getElementById("mulBtn").addEventListener("click", () => calculate(multiply));
+    document.getElementById("divBtn").addEventListener("click", () => calculate(divide));
+  </script>
+</body>
+</html>
